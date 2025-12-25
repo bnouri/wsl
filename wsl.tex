@@ -1,0 +1,47 @@
+% !xelatex -interaction=nonstopmode
+\documentclass[12pt]{article}
+\usepackage{.min}
+
+\title{WSL Installation and Development Setup Guide}
+\author{\today}
+\date{\vspace*{-\baselineskip}} % No date\setlength{\headheight}{15pt}
+
+\begin{document}
+\maketitle
+
+\section*{1. Install WSL on Windows}
+\begin{enumerate}
+    \item \cmd{PowerShell} (as Admin)
+    \item \cmd{wsl --install}   %Installs WSL and the default Ubuntu distribution.
+    \item Restart computer when prompted.
+\end{enumerate}
+
+\section*{2. Set Up a Specific Linux Distribution}
+\begin{enumerate}
+    \item \cmd{wsl --list --online}  %Lists available Linux distributions.
+    \item \cmd{wsl --install -d Ubuntu-22.04}  %Install a specific one (e.g., Ubuntu 22.04)  
+    \item \cmd{wsl -d Ubuntu-22.04}  %Launch the installed distribution.
+    \item Set up your username and password inside the Linux shell.
+\end{enumerate}
+
+\section*{3. Configure WSL for Development}
+\begin{enumerate}
+    \item \cmd{sudo apt update \&\& sudo apt upgrade -y}  %Update and Upgrade
+    \item \cmd{sudo apt install python3 python3-pip -y}  %Install Python and pip
+    \item \cmd{sudo apt install build-essential cmake git -y}   %Install Build Essentials
+\end{enumerate}
+
+\subsection*{EDA Tools Setup}
+\begin{itemize}
+    \item \cmd{sudo apt install ngspice -y}  %Install Ngspice
+    \item \cmd{sudo apt install iverilog -y}  %Install Icarus Verilog
+    \item \cmd{sudo apt install gtkwave -y}   %Install GTKWave
+    \item \cmd{sudo apt install verilator -y}   %Install Verilator
+    \item \cmd{pip install pyspice}  %Install PySpice
+\end{itemize}
+   
+\subsection*{Optional: Enable GPU Acceleration}
+
+
+\end{document}
+
